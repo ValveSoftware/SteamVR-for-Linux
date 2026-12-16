@@ -110,6 +110,23 @@ fi
 
 
 
+# NETWORKMANAGER IS REQUIRED -------------------------------------------------
+
+NMCLI_EXISTS=`command -v nmcli`
+NETWORKMANAGER_RUNNING=`nmcli 2>&1`
+
+if [ -z $NMCLI_EXISTS ]; then
+    echo "PROBLEM:NETWORKMANAGER: NetworkManager is required to use the dongle, but it does not appear to be installed. Please install NetworkManager."
+	echo ""
+	PROBLEMS_FOUND=$((PROBLEMS_FOUND + 1))
+elif [ "$NETWORKMANAGER_RUNNING" = "Error: NetworkManager is not running." ]; then
+    echo "PROBLEM:NETWORKMANAGER: NetworkManager is required to use the dongle. You appear to have it installed but not running. Please start/enable NetworkManager."
+	echo ""
+	PROBLEMS_FOUND=$((PROBLEMS_FOUND + 1))
+fi
+
+
+
 # FIREWALL RULES -------------------------------------------------------------
 
 FIREWALL_ACTIVE=0
